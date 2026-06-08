@@ -241,18 +241,17 @@ Raw speech / text
 
 ## Screenshots
 
-![ui](image.png)
+![ui](images/image.png)
 *1. Voice Assistant's UI*
 
+![working-1](images/image-7.png)
 
-![working-1](image-1.png)
+![working-2](images/image-1.png)
 
-![working-2](image-2.png)
+![working-3](images/image-3.png)
 
-![working-3](image-3.png)
+![working-4](images/image-5.png)
 
-![working-4](image-5.png)
+![alt text](images/image-6.png)
 
-![alt text](image-6.png)
-
-*2. Chatbot Answering Different Types of Questions*
+*2. Nova Answering Different Types of Questions*
