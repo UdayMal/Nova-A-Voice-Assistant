@@ -239,6 +239,20 @@ Raw speech / text
 
 ---
 
-## License
+## Screenshots
 
-MIT
+![ui](image.png)
+*1. Voice Assistant's UI*
+
+
+![working-1](image-1.png)
+
+![working-2](image-2.png)
+
+![working-3](image-3.png)
+
+![working-4](image-5.png)
+
+![alt text](image-6.png)
+
+*2. Chatbot Answering Different Types of Questions*

@@ -69,5 +69,5 @@ FACT_ANSWER_MAX_CHARS        = 420   # Keep spoken summaries concise
 # Free tier: 100 searches/month. Sign up at https://serpapi.com/
 # Leave empty to skip SerpAPI (DuckDuckGo will be used as fallback instead).
 SERP_API_ENABLED = True             # Set to True after adding API key
-SERP_API_KEY = "18b0318e7df16abcb52b51399eadf561ed9be70e9a61866f41c4739e13d0e229"                    # Paste your SerpAPI key here
+SERP_API_KEY = ""                    # Paste your SerpAPI key here
 SERP_API_TIMEOUT = 8                 # HTTP timeout in seconds

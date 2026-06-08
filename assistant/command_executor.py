@@ -282,7 +282,7 @@ class CommandExecutor:
     def handle_search(self, features: Dict) -> str:
         query = self._extract_search_query(features.get("original", ""))
         query = self._resolve_follow_up_query(query, features)
-        programming_answer = self._get_programming_answer(query)
+        programming_answer = self._get_programming_answer(query, features)
         if programming_answer:
             return programming_answer
 
@@ -703,6 +703,9 @@ class CommandExecutor:
         text = (features.get("original") or features.get("cleaned", "")).strip()
         lowered = text.lower()
 
+        if any(term in lowered for term in ("invest", "investment", "mutual fund", "sip", "index fund", "stock market")):
+            return self._generate_investment_starter_plan(text)
+
         if "workout" in lowered or "exercise" in lowered or "fitness" in lowered:
             return self._generate_workout_plan(text)
 
@@ -713,8 +716,51 @@ class CommandExecutor:
             return self._generate_simple_meal_plan(text)
 
         return (
-            "I can help with practical plans like workouts, grocery lists, and meal plans. "
-            "Try: create a workout plan for weight loss."
+            "I can help with practical plans like workouts, grocery lists, meal plans, and beginner investing guidance. "
+            "Try: I have 50000 rupees, how should I start investing?"
+        )
+
+    def _generate_investment_starter_plan(self, prompt: str) -> str:
+        lowered = (prompt or "").lower()
+
+        amount = None
+        amount_match = re.search(r"(?:₹|rs\.?|inr)?\s*(\d[\d,]{3,})", prompt, flags=re.IGNORECASE)
+        if amount_match:
+            try:
+                amount = int(amount_match.group(1).replace(",", ""))
+            except ValueError:
+                amount = None
+
+        amount_label = f"₹{amount:,}" if amount else "your amount"
+
+        horizon = "long-term"
+        if any(word in lowered for word in ("1 year", "one year", "short term", "short-term")):
+            horizon = "short-term"
+        elif any(word in lowered for word in ("5 year", "five year", "10 year", "ten year", "retirement", "long term", "long-term")):
+            horizon = "long-term"
+
+        if amount and amount <= 100000:
+            split = (
+                "- 20% (safety): keep in savings account or liquid fund for near-term needs.\n"
+                "- 60% (core): start a low-cost index mutual fund SIP.\n"
+                "- 20% (growth learning): flexi-cap/index exposure you understand."
+            )
+        else:
+            split = (
+                "- 25% safety buffer (liquid/FD/savings).\n"
+                "- 55% core index mutual funds via SIP.\n"
+                "- 20% satellite allocation (only after learning risk)."
+            )
+
+        return (
+            f"Great question. For {amount_label}, here is a beginner-friendly {horizon} investing start:\n\n"
+            "1. Build emergency buffer first: keep at least 2-3 months of expenses safe and accessible.\n"
+            "2. Suggested split:\n"
+            f"{split}\n"
+            "3. Start monthly SIPs (for example on salary/gig payment date) instead of one-time guessing.\n"
+            "4. Use direct plans with low expense ratio and avoid frequent switching.\n"
+            "5. Review once every 6 months, not daily.\n\n"
+            "Risk note: returns are not guaranteed. If you want, I can create a month-by-month plan for your exact income and expenses."
         )
 
     def _generate_workout_plan(self, prompt: str) -> str:
@@ -1126,13 +1172,15 @@ class CommandExecutor:
             "code", "coding", "programming", "function", "method", "class", "algorithm",
             "java", "python", "javascript", "typescript", "c++", "c#", "sql", "api",
             "rest", "graphql", "stack", "queue", "array", "linked list",
+            "url shortener", "short url", "tinyurl", "system design", "architecture",
         )
         if not any(term in text for term in programming_terms):
             return False
 
         action_cues = (
             "write", "create", "generate", "implement", "explain", "difference between",
-            "what is", "how to", "how do", "how does",
+            "what is", "how to", "how do", "how does", "without using", "without",
+            "can you", "could you", "design", "architect",
         )
         return text.startswith(action_cues) or any(cue in text for cue in action_cues)
 
@@ -1160,14 +1208,15 @@ class CommandExecutor:
         utility_keywords = (
             "workout plan", "exercise plan", "fitness plan", "weight loss plan",
             "grocery list", "shopping list", "meal plan", "diet plan", "budget plan",
-            "study plan", "daily routine", "schedule",
+            "study plan", "daily routine", "schedule", "invest", "investment", "sip",
+            "mutual fund", "index fund", "stock market",
         )
         if any(keyword in text for keyword in utility_keywords):
             return True
 
         return bool(
             (text.startswith(("create", "generate", "make", "plan"))
-             and any(word in text for word in ("workout", "grocery", "shopping list", "meal plan", "routine", "schedule")))
+             and any(word in text for word in ("workout", "grocery", "shopping list", "meal plan", "routine", "schedule", "investment", "sip")))
         )
 
     def _should_force_news_intent(self, features: Dict[str, Any]) -> bool:
@@ -1448,12 +1497,90 @@ class CommandExecutor:
             return True
         return bool(re.search(r"(?:sqrt|factorial|sin|cos|tan|log)\s*\(", normalized_text))
 
-    def _get_programming_answer(self, query: str) -> Optional[str]:
+    def _get_programming_answer(self, query: str, features: Optional[Dict[str, Any]] = None) -> Optional[str]:
         q = (query or "").lower().strip()
         if not q:
             return None
 
-        if "reverse" in q and "string" in q and "java" in q:
+        history = (features or {}).get("history") or []
+        last_user_query = ""
+        recent_user_queries: list[str] = []
+        for item in history[-5:]:
+            if isinstance(item, (list, tuple)) and item:
+                recent_user_queries.append(str(item[0]).lower())
+
+        if history:
+            last_item = history[-1]
+            if isinstance(last_item, (list, tuple)) and last_item:
+                last_user_query = str(last_item[0]).lower()
+
+        has_reverse_string_context = any(
+            ("reverse" in user_q and "string" in user_q and ("java" in user_q or "stringbuilder" in user_q))
+            for user_q in recent_user_queries
+        )
+
+        python_follow_up_request = (
+            "python" in q
+            and any(token in q for token in ("this", "it", "also", "same", "too"))
+            and has_reverse_string_context
+        )
+
+        if python_follow_up_request or ("reverse" in q and "string" in q and "python" in q):
+            return (
+                "Yes. Here is a Python function to reverse a string:\n\n"
+                "```python\n"
+                "def reverse_string(text: str | None) -> str | None:\n"
+                "    if text is None:\n"
+                "        return None\n"
+                "\n"
+                "    chars = list(text)\n"
+                "    left, right = 0, len(chars) - 1\n"
+                "\n"
+                "    while left < right:\n"
+                "        chars[left], chars[right] = chars[right], chars[left]\n"
+                "        left += 1\n"
+                "        right -= 1\n"
+                "\n"
+                "    return \"\".join(chars)\n"
+                "```\n\n"
+                "Example: reverse_string(\"hello\") returns \"olleh\"."
+            )
+
+        reverse_string_follow_up = (
+            "reverse" in q and "string" in q and "java" in q
+        ) or (
+            ("without" in q and "stringbuilder" in q)
+            and ("reverse" in last_user_query and "string" in last_user_query and "java" in last_user_query)
+        )
+
+        if reverse_string_follow_up:
+            if "without" in q and "stringbuilder" in q:
+                return (
+                    "Sure. Here is a Java function to reverse a string without using StringBuilder:\n\n"
+                    "```java\n"
+                    "public static String reverseString(String input) {\n"
+                    "    if (input == null) {\n"
+                    "        return null;\n"
+                    "    }\n"
+                    "\n"
+                    "    char[] chars = input.toCharArray();\n"
+                    "    int left = 0;\n"
+                    "    int right = chars.length - 1;\n"
+                    "\n"
+                    "    while (left < right) {\n"
+                    "        char temp = chars[left];\n"
+                    "        chars[left] = chars[right];\n"
+                    "        chars[right] = temp;\n"
+                    "        left++;\n"
+                    "        right--;\n"
+                    "    }\n"
+                    "\n"
+                    "    return new String(chars);\n"
+                    "}\n"
+                    "```\n\n"
+                    "Example: reverseString(\"hello\") returns \"olleh\"."
+                )
+
             return (
                 "Here is a Java function to reverse a string:\n\n"
                 "```java\n"
@@ -1482,6 +1609,29 @@ class CommandExecutor:
                 "Common operations:\n"
                 "- Stack: push, pop, peek\n"
                 "- Queue: enqueue, dequeue, front/peek"
+            )
+
+        if (
+            ("url shortener" in q or "short url" in q or "tinyurl" in q)
+            and any(term in q for term in ("design", "scalable", "architecture", "system design", "how would"))
+        ):
+            return (
+                "A scalable URL shortener design can be split into write path, read path, and analytics.\n\n"
+                "Core components:\n"
+                "1. API service: create short URL and redirect endpoint.\n"
+                "2. ID generator: globally unique IDs (for example Snowflake-style IDs).\n"
+                "3. Encoder: base62 to convert IDs into short codes.\n"
+                "4. Metadata store: short_code -> long_url, expiry, user_id, created_at (NoSQL or sharded SQL).\n"
+                "5. Cache layer: Redis for hot short_code lookups to reduce DB reads.\n"
+                "6. CDN + edge redirects: faster global redirection.\n"
+                "7. Async analytics pipeline: click events through queue (Kafka/RabbitMQ) to data warehouse.\n\n"
+                "Scalability and reliability:\n"
+                "- Use read replicas/sharding by short_code hash.\n"
+                "- Keep redirect path lightweight and highly cached.\n"
+                "- Add rate limiting and abuse detection (malicious links, spam domains).\n"
+                "- Support custom aliases with uniqueness checks.\n"
+                "- Use background cleanup for expired links.\n\n"
+                "If you want, I can also provide database schema and API contract for this design."
             )
 
         return None
