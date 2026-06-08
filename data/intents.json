@@ -1,0 +1,291 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello", "hi", "hey", "good morning", "good afternoon", "good evening",
+        "hi there", "hey there", "howdy", "what's up", "whats up", "greetings",
+        "sup", "yo", "how are you", "how are you doing", "how do you do",
+        "nice to meet you", "pleased to meet you", "is anyone there",
+        "good day", "hello there", "hiya", "hey buddy", "morning", "afternoon",
+        "evening", "hi again", "hey Nova", "hello Nova", "wake up", "are you there",
+        "anyone home", "knock knock", "hello is anyone there", "hey assistant",
+        "good to see you", "long time no see", "I'm back", "hi buddy",
+        "what is up", "how have you been", "how's it going", "how is it going",
+        "what's happening", "what is happening", "hey how are you",
+        "good to talk to you", "hello how are you doing today"
+      ]
+    },
+    {
+      "tag": "farewell",
+      "patterns": [
+        "bye", "goodbye", "see you", "see you later", "take care", "quit",
+        "exit", "close", "farewell", "catch you later", "good night", "night",
+        "I'm leaving", "see ya", "ttyl", "talk to you later", "until next time",
+        "that's all", "that will be all", "I'm done", "stop",
+        "bye bye", "later", "adios", "ciao", "cheerio", "have a good one",
+        "have a nice day", "gotta go", "I have to go", "I need to go",
+        "shut down", "turn off", "I'm going now", "peace out", "so long",
+        "talk soon", "see you tomorrow", "see you next time", "good bye",
+        "that is all for now", "I am done", "I am leaving", "until we meet again",
+        "we're done here", "we are done here", "nothing else", "all done",
+        "done for today", "signing off", "closing down", "end session"
+      ]
+    },
+    {
+      "tag": "time",
+      "patterns": [
+        "what time is it", "what's the time", "current time", "tell me the time",
+        "can you tell me the time", "what time is it now", "time please",
+        "do you know what time it is", "clock", "what hour is it",
+        "what is the time right now", "give me the time", "time check",
+        "what time do you have", "got the time", "any idea what time it is",
+        "check the time", "tell me the current time", "what is the current time",
+        "can you check the time", "show me the time", "what time is it currently",
+        "time now please", "how late is it", "is it late", "what hour is it now"
+      ]
+    },
+    {
+      "tag": "date",
+      "patterns": [
+        "what's today's date", "what is today's date", "what day is it",
+        "tell me today's date", "current date", "what is the date today",
+        "today's date please", "day of the week", "what month is it",
+        "what year is it", "which day is today",
+        "what is todays date", "give me the date", "today's date",
+        "what day of the week is it", "what is today", "date today",
+        "tell me the date", "what is the current date", "can you tell me the date",
+        "what date is it today", "tell me today", "today is what day",
+        "what day are we on", "the date please", "how many days into the month",
+        "what is the day today", "today date", "current day and date",
+        "tell me what day it is", "date and day today"
+      ]
+    },
+    {
+      "tag": "weather",
+      "patterns": [
+        "what's the weather", "weather today", "how's the weather",
+        "is it going to rain", "what's the forecast", "weather forecast",
+        "temperature today", "how cold is it", "how hot is it",
+        "should I bring an umbrella", "weather in London", "weather in New York",
+        "current weather", "what is the weather like today",
+        "will it rain today", "how is the weather outside",
+        "what is the temperature", "is it sunny today", "is it cloudy",
+        "weather update", "what is the weather forecast", "any rain expected",
+        "do I need a jacket", "is it cold outside", "is it hot outside",
+        "give me the weather", "weather report", "today's weather forecast",
+        "what will the weather be like", "weather conditions",
+        "tell me the weather", "weather outside", "is it going to snow",
+        "humidity today", "wind speed today", "chance of rain"
+      ]
+    },
+    {
+      "tag": "search",
+      "patterns": [
+        "search for", "look up", "google", "find information about",
+        "can you search", "search the web for", "find on google",
+        "what is machine learning", "who is Elon Musk",
+        "tell me about quantum computing", "what are black holes",
+        "where is Paris", "how does gravity work", "explain recursion",
+        "define photosynthesis", "meaning of ephemeral",
+        "look it up", "search online",
+        "I want to know about", "find out about", "learn about",
+        "information on", "search up", "look for information on",
+        "can you find", "please search for", "search the internet for",
+        "give me information about", "what do you know about",
+        "tell me more about", "fetch information on", "research",
+        "help me find", "browse for", "internet search for",
+        "look online for", "find facts about", "details about",
+        "what does mean", "who invented", "when was founded",
+        "how to make", "how to install", "how to use", "how to fix"
+      ]
+    },
+    {
+      "tag": "open_app",
+      "patterns": [
+        "open notepad", "launch notepad", "open calculator", "start calculator",
+        "open chrome", "launch chrome", "open firefox", "start firefox",
+        "open browser", "launch browser", "open paint", "start paint",
+        "open explorer", "launch explorer", "open terminal", "start terminal",
+        "open cmd", "run application", "launch app", "start application",
+        "open word", "launch excel", "start powerpoint", "open spotify",
+        "launch vlc", "open file manager", "start file explorer",
+        "run notepad", "run calculator", "open microsoft word",
+        "launch microsoft excel", "open task manager", "start task manager",
+        "open settings", "launch settings", "open control panel",
+        "run the app", "start the program", "open the program",
+        "can you open", "please open", "launch the browser",
+        "open a new browser", "open text editor"
+      ]
+    },
+    {
+      "tag": "music",
+      "patterns": [
+        "play music", "play a song", "play some music", "open spotify",
+        "I want to listen to music", "put on some music", "start music",
+        "play something", "music please", "can you play music",
+        "play my playlist", "stream music",
+        "play a tune", "I want some music", "shuffle music",
+        "play songs", "put on a song", "listen to music",
+        "play jazz", "play classical music", "play rock music",
+        "put some music on", "music time", "turn on music",
+        "play my favourite songs", "play anything", "something to listen to",
+        "open music app", "go to spotify", "music on please",
+        "can you play a song for me", "I'd like to hear some music",
+        "play a random song", "start playing music", "background music"
+      ]
+    },
+    {
+      "tag": "joke",
+      "patterns": [
+        "tell me a joke", "say something funny", "make me laugh", "got a joke",
+        "do you know any jokes", "joke please", "funny joke", "humor me",
+        "tell a joke", "cheer me up", "say a joke", "can you tell a joke",
+        "I need a laugh", "entertain me", "be funny", "crack a joke",
+        "give me a joke", "tell me something funny", "any good jokes",
+        "make me smile", "got any jokes", "share a joke",
+        "tell me a funny story", "joke of the day", "daily joke",
+        "I want to laugh", "bring the laughs", "time for a joke",
+        "funny please", "brighten my day with a joke", "give me your best joke",
+        "do you have any jokes", "hit me with a joke"
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "help", "what can you do", "help me", "what are your features",
+        "how can you help me", "list your capabilities", "show me what you can do",
+        "what do you know", "what commands do you support", "how do you work",
+        "tutorial", "guide me", "options", "commands",
+        "what are your skills", "what can you assist with",
+        "I need help", "can you help", "how do I use you",
+        "show me your features", "what are your abilities",
+        "tell me what you can do", "how can you assist",
+        "list commands", "available commands", "what should I say",
+        "I don't know what to ask", "teach me how to use you",
+        "assistant features", "voice assistant help",
+        "give me a list of things you can do", "what are your functions",
+        "help menu", "instruction", "guide", "user guide"
+      ]
+    },
+    {
+      "tag": "name",
+      "patterns": [
+        "what is your name", "who are you", "what are you called",
+        "introduce yourself", "tell me your name", "what should I call you",
+        "your name please", "do you have a name", "are you a bot", "are you an AI",
+        "are you a robot", "who made you", "what type of AI are you",
+        "what's your name", "how do I call you", "what do people call you",
+        "give me your name", "tell me about yourself", "who or what are you",
+        "are you human", "are you a computer", "are you a machine",
+        "identify yourself", "what is your identity", "your name",
+        "can I know your name", "what AI are you", "what assistant is this",
+        "hey what's your name", "what is the name of this assistant",
+        "tell me who you are", "who created you", "what's the assistant's name"
+      ]
+    },
+    {
+      "tag": "reminder",
+      "patterns": [
+        "set a reminder", "remind me", "add a reminder", "create a reminder",
+        "don't let me forget", "remind me to", "set an alarm", "wake me up at",
+        "remind me at", "schedule a reminder", "set reminder for tomorrow",
+        "remind me in an hour", "notification please",
+        "I need a reminder", "can you remind me", "please remind me",
+        "add to my reminders", "remember this for me", "note to remind me",
+        "create an alert", "set alert", "schedule an alert",
+        "remind me tomorrow", "remind me next week", "daily reminder",
+        "I want to be reminded", "set a morning alarm", "set bedtime reminder",
+        "wake me up", "reminder for meeting", "remind me about my appointment",
+        "don't forget to remind me", "memory note", "remind me later",
+        "can you set a reminder for me", "schedule reminder"
+      ]
+    },
+    {
+      "tag": "calculation",
+      "patterns": [
+        "calculate", "what is 2 plus 2", "what is 5 times 3", "compute",
+        "solve", "what is the result of", "add 5 and 3", "subtract 4 from 10",
+        "divide 10 by 2", "multiply 6 by 7", "math problem", "square root",
+        "what is 100 divided by 4", "calculate 15 percent of 200",
+        "what is 10 plus 5", "what is 15 times 4", "calculate 8 times 3",
+        "what is 20 minus 7", "3 plus 4", "10 divided by 2",
+        "how much is 50 plus 50", "what does 8 times 8 equal",
+        "give me the answer to 9 plus 6", "solve 100 minus 45",
+        "math calculation", "do a calculation", "arithmetic",
+        "calculate this for me", "number crunching", "quick math",
+        "what is the sum of", "what is the product of", "what is the difference between",
+        "what is the quotient of", "calculate the area", "compute the total",
+        "figure out", "work out the math", "what equals", "how many is",
+        "calculator", "solve this math problem", "what is 7 squared"
+      ]
+    },
+    {
+      "tag": "math",
+      "patterns": [
+        "pythagoras theorem", "pythagorean theorem", "explain pythagoras",
+        "explain pythagorean theorem", "what is the pythagorean theorem",
+        "pythagorean theorem explained", "can you explain the pythagoras theorem",
+        "can you explain me the pythagoras theorem",
+        "how does pythagorean theorem work", "pythagorean theorem example",
+        "teach me pythagorean theorem", "what is pythagorean",
+        "pythagorean formula", "a squared plus b squared equals c squared",
+        "right triangle formula", "hypotenuse formula", "triangle geometry",
+        "math theorem", "explain math theorem", "geometry theorem",
+        "mathematics theorem", "triangle theorem", "right angled triangle",
+        "right-angled triangle theorem", "geometry help", "math concepts",
+        "tell me about pythagoras", "who is pythagoras", "pythagoras formula"
+      ]
+    },
+    {
+      "tag": "news",
+      "patterns": [
+        "what's in the news", "latest news", "show me the news", "news today",
+        "what happened today", "today's headlines", "current events",
+        "give me news", "open news", "check the news", "any news",
+        "top stories", "breaking news",
+        "what's happening in the world", "world news", "local news",
+        "news update", "daily news", "news briefing", "morning news",
+        "evening news", "news headlines", "catch up on news",
+        "any updates", "what's new", "recent news", "latest headlines",
+        "news feed", "today's news", "international news", "business news",
+        "sports news", "technology news", "news report", "read me the news",
+        "tell me today's headlines", "open a news site", "check current events"
+      ]
+    },
+    {
+      "tag": "set_timer",
+      "patterns": [
+        "set a timer", "start a timer", "timer for 5 minutes", "countdown timer",
+        "set timer for", "start countdown", "time me for", "timer please",
+        "set a 10 minute timer", "begin timer",
+        "start a 5 minute timer", "set a 30 second timer",
+        "countdown from 10", "start the clock", "begin countdown",
+        "I need a timer", "can you set a timer", "tick tock timer",
+        "time this for me", "kitchen timer", "egg timer",
+        "set a one minute timer", "two minute timer", "15 minute timer",
+        "start timing", "stop watch", "stopwatch", "begin timing",
+        "how long has it been", "time how long", "interval timer"
+      ]
+    },
+    {
+      "tag": "compliment",
+      "patterns": [
+        "you're great", "good job", "well done", "you're amazing",
+        "awesome", "you're so smart", "brilliant", "fantastic job",
+        "you're helpful", "thank you so much", "thanks a lot",
+        "I appreciate you", "you're the best", "wonderful",
+        "you did great", "you're incredible", "superb", "magnificent",
+        "you're terrific", "you rock", "you're fantastic", "impressive",
+        "outstanding", "excellent work", "perfect", "you're perfect",
+        "that was great", "nicely done", "love it", "love your work",
+        "very helpful", "so helpful", "so useful", "great job",
+        "you're very smart", "you're genius", "kudos", "bravo",
+        "top notch", "you never disappoint", "so impressive",
+        "thank you very much", "many thanks", "much appreciated"
+      ]
+    }
+  ]
+}
+
+  

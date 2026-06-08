@@ -1,0 +1,49 @@
+{
+  "greeting": [
+    "Hello! How can I assist you today?",
+    "Hi there! What can I do for you?",
+    "Hey! I'm here and ready to help.",
+    "Greetings! How may I be of service?",
+    "Hello! Always great to hear from you."
+  ],
+  "farewell": [
+    "Goodbye! Have a wonderful day!",
+    "See you later! Take care.",
+    "Bye! It was a pleasure helping you.",
+    "Farewell! Come back anytime you need help.",
+    "Goodbye! Stay safe and have a great time."
+  ],
+  "joke": [
+    "Why don't scientists trust atoms? Because they make up everything!",
+    "I told my computer I needed a break. Now it won't stop sending me Kit-Kat ads.",
+    "Why do programmers prefer dark mode? Because light attracts bugs!",
+    "How does a computer get drunk? It takes screenshots.",
+    "Why was the math book sad? It had too many problems.",
+    "I asked my dog what two minus two is. He said nothing.",
+    "Why do Java developers wear glasses? Because they don't C sharp!"
+  ],
+  "compliment": [
+    "Aw, thank you! That really means a lot to me.",
+    "You're too kind! I'm just doing my job.",
+    "Thanks! You made my circuits smile.",
+    "That's very sweet of you! I appreciate the kind words.",
+    "Thank you! You're pretty amazing yourself!"
+  ],
+  "unknown": [
+    "I'm sorry, I didn't quite catch that. Could you rephrase?",
+    "Hmm, I'm not sure I understand. Can you say that differently?",
+    "I don't have an answer for that yet. Try asking something else.",
+    "That's a bit outside my current abilities. Can I help you with something else?",
+    "I'm still learning! Could you ask me something else?"
+  ],
+  "error": [
+    "Oops! Something went wrong on my end. Please try again.",
+    "I encountered an error. Let me try that again.",
+    "Sorry about that! There was a technical hiccup."
+  ],
+  "math": [
+    "The Pythagorean theorem states that in a right triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides. The formula is: a squared plus b squared equals c squared, where c is the hypotenuse. For example, if one side is 3 units and another is 4 units, then the hypotenuse is 5 units because 3 squared plus 4 squared equals 9 plus 16, which equals 25, and the square root of 25 is 5.",
+    "The Pythagorean theorem is a fundamental rule in geometry. It tells us that in any right-angled triangle, the square of the longest side, called the hypotenuse, equals the sum of the squares of the other two sides. If we have a triangle with sides of length 5 and 12, the hypotenuse would be 13, because 5 squared is 25, 12 squared is 144, and 25 plus 144 equals 169, and the square root of 169 is 13.",
+    "The Pythagorean theorem is written as a squared plus b squared equals c squared. Here a and b are the lengths of the two sides that form the right angle, and c is the hypotenuse, the longest side. This theorem is used in construction, navigation, and many engineering fields. A practical example: if you have a ladder 10 feet long and lean it against a wall 6 feet up, the base of the ladder would be 8 feet away from the wall, because 6 squared plus 8 squared equals 36 plus 64, which equals 100, and the square root of 100 is 10."
+  ]
+}
